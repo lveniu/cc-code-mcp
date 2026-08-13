@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Logs (may contain runtime data)
+logs/
+*.log
+
+# Local config with real credentials
+.env
+.env.*
+config/projects.yaml
+config/projects.local.yaml
+
+# Personal / IDE / editor state
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# SpecStory command history (local only)
+.specstory/
+
+# SVN working metadata
+.svn/
+
+# code_src: contents stay local — only .gitkeep placeholders are tracked (added with git add -f)
+code_src/**
+
+# Secrets / keys — never commit
+*.pem
+*.key
+*.p12
+*.pfx
+*.ppk
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+*.secret
+secrets.*
+credentials
+credentials.*

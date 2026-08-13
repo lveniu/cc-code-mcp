@@ -1,0 +1,101 @@
+server:
+  host: 127.0.0.1
+  port: 3100
+  mcp_path: /mcp
+  health_path: /healthz
+
+defaults:
+  timeout_ms: 300000
+  hard_timeout_ms: 900000
+  max_concurrency: 4
+  max_output_bytes: 2097152
+  max_question_chars: 16000
+
+claude:
+  executable: auto
+
+# 三个项目共用一份源码管理模板。
+project_template: &project_template
+  agent: code-error-logic-agent
+  skill: code-error-logic-consultant
+  allowed_dirs: &allowed_dirs
+    - .claude/agents
+    - .claude/rules
+    - .claude/skills/code-error-logic-consultant
+    - src
+    - config/app
+    - config/map
+    - config/update
+    - config/dyn
+    - config/include
+    - include
+    - mgee
+    - script
+    - setting
+    - update
+    - logs
+  allowed_files: &allowed_files
+    - AGENTS.md
+    - CLAUDE.md
+    - proto/game_proto.txt
+  exclude_dirs: &exclude_dirs
+    - .svn
+    - .git
+    - _build
+    - node_modules
+    - bak
+    - config/excel
+  svn: &svn_template
+    update_before_analysis: true
+    executable: svn
+    username: REPLACE_WITH_YOUR_SVN_USERNAME
+    update_paths:
+      - .claude/agents
+      - .claude/rules
+      - .claude/skills/code-error-logic-consultant
+      - src
+      - config/app
+      - config/map
+      - config/update
+      - config/dyn
+      - config/include
+      - include
+      - mgee
+      - script
+      - setting
+      - update
+      - CLAUDE.md
+      - proto/game_proto.txt
+    conflict_policy: server_wins
+    ignore_externals: true
+    timeout_ms: 120000
+  timeout_ms: 600000
+  max_concurrency: 2
+
+projects:
+  qt_01_trunk:
+    <<: *project_template
+    name: qt-01 Erlang game server
+    code: qt-01
+    root: ../code_src/qt-01-trunk
+    svn:
+      <<: *svn_template
+      expected_url: https://svn.example.com/qt01/server/trunk
+
+  qt_05_trunk:
+    <<: *project_template
+    name: qt-05 Erlang game server
+    code: qt-05
+    root: ../code_src/qt-05-trunk
+    svn:
+      <<: *svn_template
+      expected_url: https://svn.example.com/qt05/server/trunk
+
+  qt_07_trunk:
+    <<: *project_template
+    name: qt-07 Erlang game server
+    code: qt-07
+    root: ../code_src/qt-07-trunk
+    svn:
+      <<: *svn_template
+      expected_url: https://svn.example.com/qt07/server/trunk

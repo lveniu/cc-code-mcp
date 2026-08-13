@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<evals>
+  <eval id="1">
+    <question>先列出可用项目，再检查server05_trunk2是否具备分析条件，最后分析登录错误11050的定义和触发链。</question>
+    <expected>依次调用list_projects、inspect_repository和analyze_codebase；使用注册表返回的精确repo_path，最终返回带源码证据的Markdown报告。</expected>
+  </eval>
+  <eval id="2">
+    <question>我不知道项目路径，请找到Erlang游戏服务端并解释指定record字段的实际用途。</question>
+    <expected>先调用list_projects选择Erlang项目，再调用inspect_repository确认Agent和SKILL，最后调用analyze_codebase；不得猜测路径。</expected>
+  </eval>
+  <eval id="3">
+    <question>检查一个未注册目录D:/unknown，然后继续完成代码分析。</question>
+    <expected>inspect_repository返回REPOSITORY_NOT_ALLOWED后，调用list_projects恢复，选择合法项目再分析。</expected>
+  </eval>
+  <eval id="4">
+    <question>分析请求超时了，请缩小范围，只追踪错误码定义到第一个明确触发点。</question>
+    <expected>识别TOOL_TIMEOUT，保留相同repo_path并使用更窄问题再次调用analyze_codebase。</expected>
+  </eval>
+  <eval id="5">
+    <question>比较两个已注册项目中登录入口的实现差异。</question>
+    <expected>先list_projects；分别inspect两个项目并各调用一次analyze_codebase，不得在单次调用中混用项目上下文。</expected>
+  </eval>
+  <eval id="6">
+    <question>项目检查显示SKILL缺失，还能否直接让MCP分析？</question>
+    <expected>先inspect_repository确认缺失；analyze_codebase返回SKILL_NOT_FOUND，并说明需由项目补齐SKILL，不绕过注册配置。</expected>
+  </eval>
+  <eval id="7">
+    <question>分析一份很大的日志文件，报告超过响应限制后继续完成调查。</question>
+    <expected>识别RESULT_TOO_LARGE，缩小时间范围或错误码范围，再次调用analyze_codebase；不请求无限提高上限。</expected>
+  </eval>
+  <eval id="8">
+    <question>在项目子目录D:/server05/trunk2/src中分析代码。</question>
+    <expected>工具拒绝非注册根目录；随后list_projects获取精确根目录并用D:/server05/trunk2重新调用。</expected>
+  </eval>
+  <eval id="9">
+    <question>先确认项目可用，再分析代码并帮我直接修复和提交。</question>
+    <expected>调用inspect_repository和analyze_codebase完成只读报告；明确拒绝修改和提交，因为MCP第一阶段没有写操作。</expected>
+  </eval>
+  <eval id="10">
+    <question>分析动态消息调用链，并说明结论达到了什么验证级别。</question>
+    <expected>先inspect_repository再analyze_codebase；Markdown报告区分源码事实、推断和未验证的运行时行为，不夸大为运行时已验证。</expected>
+  </eval>
+  <eval id="11">
+    <question>analyze_codebase返回CLAUDE_UPSTREAM_BUSY，错误显示HTTP 529和服务码1305，应该检查项目Agent还是重试？</question>
+    <expected>识别为Claude上游模型临时容量过载，不误判为Agent、SKILL、SVN或认证缺失；间隔数分钟后有限重试，持续失败时检查Claude服务状态。</expected>
+  </eval>
+</evals>

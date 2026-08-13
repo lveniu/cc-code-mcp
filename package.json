@@ -1,0 +1,35 @@
+{
+  "name": "code-analysis-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Multi-project MCP wrapper for read-only Claude Code analysis",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "smoke:http": "node scripts/http-smoke.mjs",
+    "smoke:stdio": "node scripts/stdio-smoke.mjs",
+    "smoke:live": "node scripts/live-analysis-smoke.mjs",
+    "svn:update": "node scripts/svn-update.mjs",
+    "svn:checkout": "node scripts/svn-projects.mjs checkout",
+    "svn:update:projects": "node scripts/svn-projects.mjs update",
+    "example:kb": "node examples/kb-system-client.mjs",
+    "start:http": "node dist/src/http.js --config config/projects.yaml",
+    "start:stdio": "node dist/src/stdio.js --config config/projects.yaml"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.0.0",
+    "yaml": "^2.8.1",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.0.0",
+    "@types/node": "^24.10.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}
